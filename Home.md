@@ -39,31 +39,46 @@ Core Implementation||
  |Create JavaFX project|0.5
  |Maven setup|0.5
  |Dependency injection setup|0.5
- |Enums, entities and value objects|3
- |Interfaces|0.5
- |Hand aggregate including comparison logic|4
+ |Enums, entities and value objects|4
+ |Hand aggregate and valuation logic|3
 Testing||
  |Setup unit testing framework|2
- |Write some spot tests|1
+ |Test for each analyser|1
+ |Write some spot tests of complete matchup|0.5
  |Programmatically generate some combinations|2
 UI||
  |Create text box entry|0.5
- |Display interpretation of input|1
+ |Display interpretation and validation of input|1
  |Display result on button press|0.5
+Total||21
 
 ### Design
 Enumerations
-* Suit
-* Card number
-* Hand type
+* CardSuit (C, D, H, S)
+* CardNumber (2, 3, 4, 5, 6, 7, 8, 9, T, J, Q, K, A)
+  * Comparable()
+* HandType (High Card, Pair, Two Pairs, Three of a Kind, Straight, Flush, Full House, Four of a kind, Straight flush)
+  * Comparable()
 
 Entities
 * Card - This is an entity because a deck only has one type of each card
+  * CardSuit
+  * CardNumber
+  * Equal()
 
 Value Objects
-* Hand value
-  * Hand type
-  * Remaining card list
+* HandValue
+  * HandType
+  * TypeSpecificValue: integer
+  * Remaining card list: List of CardNumber
+  * Comparable()
 
 Aggregates
 * Hand
+  * Collection of cards
+  * CalculateValue()
+
+Interfaces
+* HandTypeAnalyser<HandType>
+  * HandDoesMatch()
+  * GetHandValue()
