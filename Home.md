@@ -28,5 +28,24 @@ A poker hand consists of 5 cards dealt from the deck. Poker hands are ranked by 
 * Apply a level of test coverage which you think is appropriate.
 
 ## Planning ##
-
-
+Item | Detail | Estimate (hours)
+:---|:---|---:
+Research||2
+Planning||
+ |Estimation|1
+ |Design|2
+Core Implementation||
+ |Create JavaFX project|0.5
+ |Maven setup|0.5
+ |Dependency injection setup|0.5
+ |Enums, entities and value objects|3
+ |Interfaces|0.5
+ |Hand aggregate including comparison logic|4
+Testing||
+ |Setup unit testing framework|2
+ |Write some spot tests|1
+ |Programmatically generate some combinations|2
+UI||
+ |Create text box entry|0.5
+ |Display interpretation of input|1
+ |Display result on button press|0.5
