@@ -27,7 +27,8 @@ A poker hand consists of 5 cards dealt from the deck. Poker hands are ranked by 
 * Deliverable is: a link to above mentioned VCS where we can download the result, together with instructions on how to run the application.
 * Apply a level of test coverage which you think is appropriate.
 
-## Planning ##
+## Planning
+### Estimation
 Item | Detail | Estimate (hours)
 :---|:---|---:
 Research||2
@@ -49,3 +50,20 @@ UI||
  |Create text box entry|0.5
  |Display interpretation of input|1
  |Display result on button press|0.5
+
+### Design
+Enumerations
+* Suit
+* Card number
+* Hand type
+
+Entities
+* Card - This is an entity because a deck only has one type of each card
+
+Value Objects
+* Hand value
+  * Hand type
+  * Remaining card list
+
+Aggregates
+* Hand
